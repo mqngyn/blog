@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
 import PostCard from '../components/PostCard.astro';
 import PostSearch from '../components/PostSearch.astro';
 import Icon from '../components/Icon.astro';
@@ -12,7 +11,6 @@ const tags = getAllTags(posts);
 const categories = getAllCategories(posts);
 ---
 <BaseLayout active="posts" title="Posts" description={SITE.description}>
-  <PageHero title="Posts" description={SITE.description} />
   <div class="container-narrow posts-wrap">
     {posts.length === 0 ? (
       <div class="empty card">

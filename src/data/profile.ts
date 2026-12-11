@@ -35,9 +35,9 @@ export interface Profile {
 
 // ⚠️ MOCK DATA (lấy từ mockup) — chỉ để kiểm tra UI. Thay bằng thông tin thật trước khi deploy.
 export const profile: Profile = {
-  name: 'Minh Anh',
-  role: 'CS Student · Security & Cryptography Enthusiast',
-  bio: "Year 4 Computer Science student at HCMUT. I'm interested in security (especially web security and applied cryptography), competitive CTF, and building useful things. This blog is where I write my notes, learning materials, and CTF write-ups.",
+  name: 'Minh Quang',
+  role: '',
+  bio: "Hi, I'm mq - a Computer Science student at Ho Chi Minh City of Technology. Also a CTF player who is interested in cryptography. In this blog, I will post my sharing about learning cryptography and some write-ups for CTF Competition.",
 
   // Để trống -> dùng hình minh hoạ mặc định. Ví dụ: '/avatar.jpg' (đặt file trong public/)
   avatar: '',

@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import { profile, type SocialKind } from '../data/profile';
 
@@ -13,11 +12,8 @@ const socialLabel: Record<SocialKind, string> = {
   email: 'Email', website: 'Website',
 };
 const p = profile;
-const showMore = p.about.length > 0 || !!p.cvUrl || !!p.quote;
-const hasLeft = p.about.length > 0 || !!p.cvUrl;
 ---
 <BaseLayout active="me" title="Me" description="A bit about me, what I do, and what I am exploring.">
-  <PageHero title="Me" description="A bit about me, what I do, and what I'm exploring." />
   <div class="container-narrow me">
     <section class="card profile" aria-label="Profile">
       <div class="avatar">
@@ -75,41 +71,6 @@ const hasLeft = p.about.length > 0 || !!p.cvUrl;
         </ul>
       </section>
     )}
-
-    {p.currently.length > 0 && (
-      <section class="card block" aria-labelledby="h-cur">
-        <h2 id="h-cur" class="section-title"><Icon name="Target" size={22} class="h-icon" /> Currently</h2>
-        <ul class="current">
-          {p.currently.map((c) => <li><strong>{c.label}:</strong> {c.text}</li>)}
-        </ul>
-      </section>
-    )}
-
-    {showMore && (
-      <section class="card block" aria-labelledby="h-more">
-        <h2 id="h-more" class="section-title"><Icon name="Info" size={22} class="h-icon" /> More About Me</h2>
-        <div class:list={['more', { single: !hasLeft || !p.quote }]}>
-          {hasLeft && (
-            <ul class="about">
-              {p.about.map((a) => <li><Icon name={a.icon} size={20} /> <span>{a.text}</span></li>)}
-              {p.cvUrl && (
-                <li><Icon name="Code" size={20} />
-                  <a href={p.cvUrl} target="_blank" rel="noopener noreferrer">Full CV <Icon name="ExternalLink" size={15} /></a></li>
-              )}
-            </ul>
-          )}
-          {p.quote && (
-            <blockquote class:list={['quote', { solo: !hasLeft }]}>
-              <Icon name="Quote" size={26} class="q-icon" />
-              <p>{p.quote}</p>
-              <svg class="scribble" viewBox="0 0 120 12" aria-hidden="true" preserveAspectRatio="none">
-                <path d="M3 8 C30 3 60 10 117 4" fill="none" stroke="#4ADE80" stroke-width="2.5" stroke-linecap="round" />
-              </svg>
-            </blockquote>
-          )}
-        </div>
-      </section>
-    )}
   </div>
 </BaseLayout>
 
@@ -137,29 +98,11 @@ const hasLeft = p.about.length > 0 || !!p.cvUrl;
   .pills .green { background: var(--accent-soft); color: var(--accent-text); }
   .pills .blue { background: var(--blue-soft); color: var(--blue-text); }
 
-  .current { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 15px; color: var(--text-secondary); }
-  .current li { position: relative; padding-left: 24px; }
-  .current li::before { content: ''; position: absolute; left: 4px; top: 0.6em; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
-  .current strong { color: var(--text-primary); font-weight: 600; }
 
-  .more { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: center; }
-  .more.single { grid-template-columns: minmax(0, 1fr); }
-  .about { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; font-size: 15px; }
-  .about li { display: flex; align-items: center; gap: 14px; color: var(--text-primary); }
-  .about li > :global(svg:first-child) { color: var(--text-secondary); flex: none; }
-  .about a { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; color: var(--text-primary); }
-  .about a:hover { color: var(--link); }
-  .quote { position: relative; margin: 0; padding: 4px 0 8px 32px; border-left: 1px solid var(--border); }
-  .quote.solo { border: 0; padding: 4px 0 8px; }
-  .quote :global(.q-icon) { color: var(--accent); }
-  .quote p { margin: 4px 0 0; font-size: 18px; font-style: italic; line-height: 1.55; color: var(--text-secondary); }
-  .scribble { display: block; width: 120px; height: 12px; margin-top: 8px; }
 
   @media (max-width: 767px) {
     .profile { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 16px; }
     .avatar { width: 120px; height: 156px; }
-    .more { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-    .quote { border-left: 0; border-top: 1px solid var(--border); padding: 16px 0 0; }
     .block { padding: 16px; }
   }
 </style>
